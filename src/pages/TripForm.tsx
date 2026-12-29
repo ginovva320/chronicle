@@ -5,6 +5,7 @@ import type { Trip } from '../types';
 import { StorageService } from '../services/storage';
 import { Field, ArchivalInput, ArchivalTextarea } from '../components/chrome/Field';
 import { tripCode } from '../lib/tripCode';
+import { useDocumentTitle } from '../lib/useDocumentTitle';
 
 type PlacesAutocomplete = {
   getPlace: () => {
@@ -53,6 +54,8 @@ function TripFormContent() {
   const [autocompleteInput, setAutocompleteInput] = useState<HTMLInputElement | null>(null);
 
   const places = useMapsLibrary('places');
+
+  useDocumentTitle(isEditing ? `Edit ${formData.name || 'trip'}` : 'New trip');
 
   const getTrip = async (id: string) => {
     try {

@@ -8,6 +8,7 @@ import { StorageService } from '../services/storage';
 import { MetaRow } from '../components/chrome/MetaRow';
 import { fmtRange, tripDays, fmtDate } from '../lib/dates';
 import { tripCode } from '../lib/tripCode';
+import { useDocumentTitle } from '../lib/useDocumentTitle';
 
 function TripDetailContent({
   trip,
@@ -275,6 +276,8 @@ export default function TripDetail() {
   const [allTrips, setAllTrips] = useState<Trip[]>([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
+
+  useDocumentTitle(trip ? trip.name : !loading && 'Trip not found');
 
   const loadTrip = useCallback(async () => {
     if (!id) {

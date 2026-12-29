@@ -5,6 +5,7 @@ import { APIProvider, useMapsLibrary } from '@vis.gl/react-google-maps';
 import type { Location, Trip } from '../types';
 import { StorageService } from '../services/storage';
 import { Field, ArchivalInput, ArchivalTextarea } from '../components/chrome/Field';
+import { useDocumentTitle } from '../lib/useDocumentTitle';
 
 type PlacesAutocomplete = {
   getPlace: () => {
@@ -41,6 +42,8 @@ function LocationFormContent() {
   const [autocompleteInput, setAutocompleteInput] = useState<HTMLInputElement | null>(null);
 
   const places = useMapsLibrary('places');
+
+  useDocumentTitle(isEditing ? `Edit ${formData.name || 'stop'}` : 'Add stop', trip?.name);
 
   useEffect(() => {
     const loadData = async () => {
