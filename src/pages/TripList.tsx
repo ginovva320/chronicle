@@ -7,8 +7,11 @@ import { StorageService } from '../services/storage';
 import { Wordmark } from '../components/chrome/Wordmark';
 import { fmtDate, tripDays, yearOf, pad2 } from '../lib/dates';
 import { tripCode } from '../lib/tripCode';
+import { useDocumentTitle } from '../lib/useDocumentTitle';
 
 function TripListContent() {
+  useDocumentTitle();
+
   const [trips, setTrips] = useState<Trip[]>([]);
   const [selectedMarker, setSelectedMarker] = useState<string | null>(null);
   const [selectedRow, setSelectedRow] = useState<string | null>(null);
